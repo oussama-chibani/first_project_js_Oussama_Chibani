@@ -74,7 +74,34 @@ function signUp() {
         console.log(email);
         break;
     }
-    
+    let age = ""
+    while (true) {
+        let inpAge = prompt("enter your age:");
+        if (exit(inpAge)) {
+            return;
+        } else if (inpAge.includes(" ")) {
+            console.log("age cannot contain spaces");
+            continue;
+        } else if (inpAge.length >= 3 || inpAge.length === 0) {
+            console.log("age must be between  1 and 2 digits");
+            continue
+        }
+        let hasError = false;
+        for (let i = 0; i < inpAge.length; i++) {
+            let ageInp = inpAge[i];
+            if (!(ageInp >= "0" && ageInp <= "9")) {
+                hasError = true;
+                break;
+            }
+        }
+        if ( hasError){
+            console.log("Age must contain only digits");
+            continue;
+        }
+        age = Number(inpAge);
+        console.log(age);
+        break;
+    }
     
 }
 
