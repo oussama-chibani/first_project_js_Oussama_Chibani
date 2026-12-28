@@ -15,7 +15,7 @@ function exit(status) {
 function signUp() {
     let fullName = ""
     while (true) {
-        let inputFullName = prompt(" enter full name")
+        let inputFullName = prompt(" enter full name:")
         if (exit(inputFullName)) {
             return;
         }
@@ -34,20 +34,48 @@ function signUp() {
             }
         }
         if (hasError) {
-            console.log("worng name");
+            console.log("worng name try again");
             continue;
         }
         let words = inputFullName.split(" ")
-        for (let i = 0 ; i < words.length ; i++){
-            words[i] = words[i].charAt(0).toUpperCase()+words[i].slice(1).toLowerCase()
+        for (let i = 0; i < words.length; i++) {
+            words[i] = words[i].charAt(0).toUpperCase() + words[i].slice(1).toLowerCase()
         }
-         fullName = words.join(" ")
-         console.log(fullName);
+        fullName = words.join(" ")
+        console.log(fullName);
+        break;
+
+    }
+    let email = "";
+
+    while (true) {
+        let inputEmail = prompt("Enter your email:");
+        if (exit(inputEmail)) {
+            return;
+        }
+
+        inputEmail = inputEmail.trim().toLowerCase();
+
+        if (inputEmail.includes(" ")) {
+            console.log("No spaces allowed in the middle");
+            continue;
+        } else if (inputEmail.length < 10) {
+            console.log("Email must have at least 10 characters");
+            continue;
+        } else if (inputEmail.split("@").length !== 2) {
+            console.log("Email must contain exactly one @");
+            continue;
+        } else if (users.some(u => u.email === inputEmail)) {
+            console.log("This email already exists");
+            continue;
+        }
+
+        email = inputEmail;
+        console.log(email);
         break;
     }
     
     
-
 }
 
 let run = true
