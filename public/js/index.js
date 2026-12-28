@@ -94,7 +94,7 @@ function signUp() {
                 break;
             }
         }
-        if ( hasError){
+        if (hasError) {
             console.log("Age must contain only digits");
             continue;
         }
@@ -102,7 +102,43 @@ function signUp() {
         console.log(age);
         break;
     }
-    
+
+
+    let password = "";
+
+    while (true) {
+        let setPwd = prompt("Set your password:");
+        if (exit(setPwd)) {
+            return;
+        }
+
+        setPwd = setPwd.trim();
+
+        let hasSpecial = false;
+        for (let i = 0; i < speChars.length; i++) {
+            if (setPwd.includes(speChars[i])) {
+                hasSpecial = true;
+                break;
+            }
+        }
+
+        if (setPwd.includes(" ")) {
+            console.log("Password cannot contain spaces in the middle");
+            continue;
+        } else if (setPwd.length < 7) {
+            console.log("Password must be at least 7 characters");
+            continue;
+        } else if (!hasSpecial) {
+            console.log("Password must contain at least one special character");
+            continue;
+        }
+
+        password = setPwd;
+        console.log(password);
+        break;
+    }
+
+
 }
 
 let run = true
